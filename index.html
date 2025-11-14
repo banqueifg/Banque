@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>IFG — International Finance Groupe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+:root{
+  --blue:#0b76c6;
+  --sky:#87CEEB;
+  --black:#000000;
+}
+body { font-family:Poppins,Arial, sans-serif;margin:0;background:#ffc0cb;#f7f9fc;
+       font-size:12px; line-height:1.35; color:#222; }
+header { background:var(--blue);color:white;padding:30px 20px;text-align:center; animation:slideDown .6s ease;}
+main { background:white;max-width:1100px;margin:30px auto;padding:18px;border-radius:10px;
+       box-shadow:0 6px 20px rgba(10,20,40,0.06); transform:translateY(0); }
+h1{margin:0;font-size:20px;}
+h2 { color:var(--blue);border-bottom:2px solid var(--blue);display:inline-block;padding-bottom:6px;}
+.big-title { font-size:18px;font-weight:700;color:black;margin-top:10px; }
+.offer-title { color:red;font-weight:700;margin-top:10px;font-size:14px; }
+.blue-banner { background:var(--blue);color:white;padding:14px;text-align:center;margin-top:12px;
+border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer; display:inline-block;}
+.yellow-banner { background:#ffcc00;color:black;padding:12px;text-align:center;margin-top:10px;
+border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer; display:inline-block; }
+#loanForm { display:none;margin-top:12px; }
+input,select,textarea { width:100%;padding:8px;margin-top:8px;border:1px solid #ccc;border-radius:6px;
+                        font-size:12px; }
+label { font-weight:600;margin-top:10px;display:block;font-size:12px; }
+table { width:100%;border-collapse:collapse;margin-top:12px;background:white;border-radius:8px;overflow:hidden; font-size:12px; }
+th,td { padding:10px 8px;text-align:left; }
+th { background:var(--blue);color:white;text-transform:uppercase;font-size:12px; }
+tr:nth-child(even) { background:#f2f8fc; }
+tr:hover { background:#e9f8ff;transition:0.15s; }
+
+/* New added sections */
+.certainty { margin-top:18px; padding:12px; }
+.certainty .title { font-size:26px; font-weight:800; color:var(--black); margin-bottom:6px; }
+.certainty .sub { color:var(--sky); font-weight:700; display:inline-block; margin-bottom:8px; }
+.certainty p { font-size:11px; margin:6px 0; color:#111; }
+
+/* Testimonials */
+.testimonials { margin-top:14px; }
+.testimonials .heading { color:var(--black); font-weight:700; font-size:12px; margin-bottom:8px; }
+.testimonial { display:flex; gap:10px; align-items:flex-start; padding:10px 6px; border-radius:8px; }
+.testimonial img { width:56px; height:56px; border-radius:50%; object-fit:cover; }
+.testimonial .text { font-style:italic; font-weight:300; font-size:12px; color:#111; }
+
+/* Contact modal (editable table) */
+.modal-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; align-items:center; justify-content:center; z-index:40; }
+.modal{ background:white; width:92%; max-width:720px; border-radius:10px; padding:14px; box-shadow:0 12px 40px rgba(0,0,0,0.25); }
+.modal h3{ margin:0 0 8px 0; }
+.edit-table{ width:100%; border:1px solid #ddd; border-collapse:collapse; }
+.edit-table td, .edit-table th{ padding:8px; border:1px solid #eee; min-width:80px; }
+.controls{ display:flex; gap:8px; margin-top:10px; justify-content:flex-end; }
+
+/* Small text everywhere */
+.small { font-size:11px; }
+
+/* Animation */
+@keyframes slideDown{ from{ transform:translateY(-10px); opacity:0} to{transform:none; opacity:1} }
+.fade-in { animation:fadeIn .8s ease; }
+@keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+/* Floating subtle animation on logo */
+.logo { width:86px; height:86px; display:inline-block; border-radius:12px; padding:8px; background:white; box-shadow:0 6px 18px rgba(10,20,40,0.08); margin-right:8px; animation:float 5s ease-in-out infinite; }
+@keyframes float { 0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)} }
+.footer-note{ font-size:11px; color:#666; margin-top:10px; text-align:center; }
+
+/* responsive */
+@media(min-width:900px){
+  .testimonial .text{ font-size:13px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+    <div class="logo" aria-hidden="true">
+      <!-- simple SVG logo -->
+      <svg width="70" height="70" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:auto">
+        <rect width="100" height="100" rx="20" fill="#0b76c6"/>
+        <path d="M30 60 L45 35 L60 60 Z" fill="#fff"/>
+        <circle cx="70" cy="30" r="8" fill="#87CEEB"/>
+      </svg>
+    </div>
+    <div>
+      <h1>IFG — International Finance Groupe</h1>
+      <div class="small">La certitude pour vos projets financiers</div>
+    </div>
+  </div>
+</header>
+
+<main class="fade-in">
+
+<h2>Bienvenue sur notre plateforme de prêt en ligne</h2>
+
+<p><strong>IFG</strong> met à votre disposition une solution de financement simple, rapide et sécurisée,
+accessible partout dans le monde. Nous offrons des prêts sans garantie à un taux fixe de 3%, adaptés à vos besoins.</p>
+
+<div class="big-title">Découvrez nos offres</div>
+
+<div class="offer-title">A - Prêts personnels</div>
+<p class="small">Il s'agit d'un prêt sans destination précise utilisé pour divers projets.</p>
+<img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg" style="width:100%;border-radius:10px;margin:8px 0;">
+
+<div class="offer-title">B - Prêts aux entreprises</div>
+<p class="small">Prêt destiné aux entrepreneurs ou entreprises pour financer leurs activités.</p>
+<img src="https://images.pexels.com/photos/3183171/pexels-photo-3183171.jpeg" style="width:100%;border-radius:10px;margin:8px 0;">
+
+<div class="offer-title">C - Prêts automobiles</div>
+<p class="small">Prêt destiné à l'achat d'une voiture neuve ou d'occasion.</p>
+<img src="https://images.pexels.com/photos/4488661/pexels-photo-4488661.jpeg" style="width:100%;border-radius:10px;margin:8px 0;">
+
+<div class="offer-title">D - Prêts hypothécaires</div>
+<p class="small">Financement pour l'achat ou la construction d'un logement.</p>
+<img src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg" style="width:100%;border-radius:10px;margin:8px 0;">
+
+<div class="offer-title">E - Prêts étudiants</div>
+<p class="small">Prêt destiné à financer les études.</p>
+<img src="https://images.pexels.com/photos/7974/pexels-photo.jpg" style="width:100%;border-radius:10px;margin:8px 0;">
+
+<div class="offer-title">F - Prêts à la consommation</div>
+<p class="small">Financement pour les biens de consommation.</p>
+<img src="https://images.pexels.com/photos/2988232/pexels-photo-2988232.jpeg" style="width:100%;border-radius:10px;margin:8px 0;">
+
+<!-- Buttons -->
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;">
+  <div class="blue-banner" onclick="document.getElementById('loanForm').style.display='block'; document.getElementById('loanForm').scrollIntoView({behavior:'smooth'});">JE VEUX UN PRÊT MAINTENANT</div>
+</div>
+
+<!-- TABLEAU REPLACÉ ICI -->
+<table id="loanTable" aria-label="Exemples de prêts">
+<thead>
+<tr>
+<th>Montant Emprunté</th>
+<th>Taux</th>
+<th>Montant à Rembourser</th>
+<th>Devise</th>
+<th>Durée</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<!-- A : Added big phrase and paragraph -->
+<div class="certainty">
+  <div class="title">La certitude des services financiers modernes.</div>
+  <div class="sub">-Chez IFG banque</div>
+  <p>Nous sommes guidés par une philosophie centrée sur le client. Nous savons que chaque client a des besoins et des projets uniques. C'est pourquoi nous nous efforçons de proposer des solutions de crédit flexibles, parfaitement adaptées à votre situation. Nous sommes convaincus que la réussite de tout projet, personnel ou professionnel, repose sur la confiance et le soutien mutuel.</p>
+  <p>Notre équipe d'experts vous guidera étape par étape, de l'analyse de votre demande au versement des fonds, en veillant à ce que vous compreniez tous les aspects de votre contrat et des modalités de remboursement.</p>
+</div>
+
+<!-- B : Testimonials -->
+<div class="testimonials">
+  <div class="heading" style="color:#000000">Nos clients témoignent....</div>
+
+  <div class="testimonial">
+    <img src="https://i.pravatar.cc/150?img=12" alt="Photo Jean Michel">
+    <div class="text small">
+      <strong>1 - Jean Michel Pedon — Centre-ville, Perpignan</strong><br>
+      En tant qu'entrepreneur, trouver le prêt adapté à mon projet n'a pas été chose facile, mais j'ai finalement trouvé un partenaire financier qui a compris mes besoins. Grâce à leur prêt sur mesure, j'ai pu lancer mon entreprise en toute sérénité. Leur service client est excellent et je suis pleinement satisfait de leurs prestations.
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="https://i.pravatar.cc/150?img=32" alt="Photo Elodie">
+    <div class="text small">
+      <strong>2 - Elodie Fente — Liège</strong><br>
+      J'avais besoin d'un prêt urgent pour financer des rénovations indispensables dans mon appartement, et IFG banque s'est montré incroyablement efficace. La procédure était simple, les fonds ont été débloqués rapidement et les conditions étaient parfaitement claires dès le départ. Je recommande vivement leurs services à toute personne recherchant un financement transparent et rapide.
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <img src="https://i.pravatar.cc/150?img=45" alt="Photo Louis">
+    <div class="text small">
+      <strong>3 - Louis Ducont — Quartier des peintres, La Haye</strong><br>
+      Grâce à eux, j'ai pu financer l'achat de ma première voiture sans aucun stress. Leur équipe m'a accompagné à chaque étape et m'a proposé un plan de paiement parfaitement adapté à mon budget. J'ai également apprécié la flexibilité des mensualités. Une expérience très positive ; je les recommande sans hésiter.
+    </div>
+  </div>
+
+  
+</div>
+
+<!-- FORMULAIRE (on page) -->
+<form id="loanForm" onsubmit="sendDataForm(event); return false;" style="display:none;">
+<label>Votre nom et prénom</label>
+<input id="nom" required>
+
+<label>Votre genre</label>
+<select id="genre"><option>Homme</option><option>Femme</option></select>
+
+<label>Date de naissance</label>
+<input type="date" id="naissance" required>
+
+<label>Adresse email</label>
+<input type="email" id="email" required>
+
+<label>Numéro de téléphone / WhatsApp</label>
+<input id="tel" required>
+
+<label>Revenu mensuel</label>
+<input id="revenu" required>
+
+<label>Type de prêt</label>
+<select id="typepret">
+<option>Prêt personnel</option>
+<option>Prêt professionnel</option>
+<option>Prêt automobile</option>
+<option>Prêt hypothécaire</option>
+<option>Prêt étudiant</option>
+<option>Prêts à la consommation</option>
+</select>
+
+<label>Montant souhaité</label>
+<input id="montant" required>
+
+<label>Durée du prêt (en mois)</label>
+<input id="duree" required>
+
+<label>Motif de la demande</label>
+<textarea id="motif" rows="4"></textarea>
+
+<div style="margin-top:8px;">
+  <div class="yellow-banner" onclick="document.getElementById('loanForm').dispatchEvent(new Event('submit'))">SOUMETTRE MA DEMANDE DE PRÊT</div>
+</div>
+</form>
+
+<!-- Contact area: replaced "Écrivez-nous maintenant" with editable table modal trigger -->
+
+
+
+<div style="margin-top:14px;">
+  <div style="font-weight:700;margin-bottom:6px;color:#000;">Avez-vous besoin de parler à un conseiller ?</div>
+  <div style="background:#25D366;color:white;padding:12px;border-radius:8px;display:flex;align-items:center;gap:10px;cursor:pointer;width:max-content;"
+       onclick="window.open('https://wa.me/33757751028','_blank')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+         alt="WhatsApp" style="width:22px;height:22px;">
+    <span style="font-weight:700;">Écris-nous sur WhatsApp</span>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Modal for editable table -->
+</main>
+
+<footer>© 2025 IFG — International Finance Groupe</footer>
+
+<script>
+// table data for loan examples
+const loanData=[
+ {principal:10000,years:1},
+ {principal:20000,years:2},
+ {principal:30000,years:3},
+ {principal:40000,years:4},
+ {principal:50000,years:5},
+ {principal:100000,years:10}
+];
+const tbody=document.querySelector('#loanTable tbody');
+function renderTable(){
+ tbody.innerHTML='';
+ loanData.forEach(r=>{
+   const repay=Math.round(r.principal*1.03);
+   const tr=document.createElement('tr');
+   tr.innerHTML=`
+     <td>${r.principal.toLocaleString()}</td>
+     <td>3%</td>
+     <td>${repay.toLocaleString()}</td>
+     <td>€</td>
+     <td>${r.years} an(s)</td>`;
+   tbody.appendChild(tr);
+ });
+}
+renderTable();
+
+// loan form submission (opens both mailto and whatsapp)
+function sendDataForm(e){
+  e && e.preventDefault();
+  const data=
+    "NOM : "+encodeURIComponent(document.getElementById('nom').value)+"%0A"+
+    "GENRE : "+encodeURIComponent(document.getElementById('genre').value)+"%0A"+
+    "NAISSANCE : "+encodeURIComponent(document.getElementById('naissance').value)+"%0A"+
+    "EMAIL : "+encodeURIComponent(document.getElementById('email').value)+"%0A"+
+    "TELEPHONE : "+encodeURIComponent(document.getElementById('tel').value)+"%0A"+
+    "REVENU : "+encodeURIComponent(document.getElementById('revenu').value)+"%0A"+
+    "TYPE DE PRÊT : "+encodeURIComponent(document.getElementById('typepret').value)+"%0A"+
+    "MONTANT : "+encodeURIComponent(document.getElementById('montant').value)+"%0A"+
+    "DURÉE : "+encodeURIComponent(document.getElementById('duree').value)+"%0A"+
+    "MOTIF : "+encodeURIComponent(document.getElementById('motif').value);
+  // open WhatsApp (number without +)
+  
+  // also open mailto for backup
+  window.open("mailto:ifgbanquee@gmail.com?subject=Nouvelle demande de prêt&body="+data, '_blank');
+}
+
+/* Modal functions */
+function openModal(){
+  const mb=document.getElementById('modalBackdrop');
+  mb.style.display='flex';
+  mb.setAttribute('aria-hidden','false');
+}
+function closeModal(){
+  const mb=document.getElementById('modalBackdrop');
+  mb.style.display='none';
+  mb.setAttribute('aria-hidden','true');
+}
+function addRow(){
+  const tbody=document.querySelector('#editableTable tbody');
+  const cols=document.querySelectorAll('#editableTable thead th').length;
+  const tr=document.createElement('tr');
+  for(let i=0;i<cols;i++){
+    const td=document.createElement('td');
+    td.contentEditable='true';
+    td.innerText='';
+    tr.appendChild(td);
+  }
+  tbody.appendChild(tr);
+}
+function removeRow(){
+  const tbody=document.querySelector('#editableTable tbody');
+  if(tbody.rows.length>1) tbody.deleteRow(-1);
+}
+
+/* Serialize table to text and send to WhatsApp */
+function sendTableToWhatsApp(){
+  const table=document.getElementById('editableTable');
+  const headers=Array.from(table.querySelectorAll('thead th')).map(h=>h.innerText.trim());
+  const rows=Array.from(table.querySelectorAll('tbody tr')).map(r=>{
+    return Array.from(r.querySelectorAll('td')).map(td=>td.innerText.trim());
+  });
+  let text="Message from site IFG:%0A";
+  // header row
+  text += headers.join(" | ") + "%0A";
+  rows.forEach((r,idx)=>{
+    text += (idx+1)+". " + r.join(" | ") + "%0A";
+  });
+  // open whatsapp
+  
+  closeModal();
+}
+
+/* Accessibility: close modal on escape */
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') closeModal();
+});
+</script>
+
+</body>
+</html>
